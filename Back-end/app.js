@@ -12,6 +12,10 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "../../index.html"));
+});
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
