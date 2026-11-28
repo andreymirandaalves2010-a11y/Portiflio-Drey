@@ -1,9 +1,15 @@
-import { SpeedInsights } from "@vercel/speed-insights/next"
-import express from "express"
-import dotenv, { config } from "dotenv"
+import express from "express";
+import dotenv from "dotenv";
 
-dotenv.config()
+dotenv.config();
+
+const app = express();
+
+app.use(express.json());
+
+
+//rotas
 
 
 
-export default apps
+export default app;
