@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import router from "./rotas/router.js";
 
+
 dotenv.config();
 
 const app = express();
