@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070A">
+  <meta name="color-scheme" content="dark">
+
+  <!-- SEO principal -->
+  <title>Andrey | Desenvolvedor Web Full-Stack — JavaScript e Node.js</title>
+  <meta
+    name="description"
+    content="Conheça o portfólio de Andrey, desenvolvedor web Full-Stack. Veja projetos de sites e aplicações criados com JavaScript, Node.js, HTML, CSS e SQL."
+  >
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Andrey">
+  <meta name="language" content="Português do Brasil">
+
+  <!-- Open Graph: compartilhamento em redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Andrey.dev">
+  <meta property="og:title" content="Andrey | Desenvolvedor Web Full-Stack">
+  <meta
+    property="og:description"
+    content="Portfólio de Andrey: projetos web, desenvolvimento Full-Stack e tecnologias como JavaScript, Node.js, HTML, CSS e SQL."
+  >
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Andrey | Desenvolvedor Web Full-Stack">
+  <meta
+    name="twitter:description"
+    content="Conheça meus projetos e meu trabalho com desenvolvimento web, JavaScript, Node.js e SQL."
+  >
+
+  <!-- Fontes e folha de estilos já utilizadas pelo projeto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap"
+  >
+  <link rel="stylesheet" href="main.css">
+
+  <!-- Faz a imagem do Projeto 01 ocupar a mesma área da prévia antiga -->
+  <style>
+    .project__preview img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* Logos 2D detalhados da Skill Icons */
+    .tech__icon {
+      display: grid;
+      place-items: center;
+      width: 72px;
+      height: 72px;
+      padding: 0;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .tech__icon img {
+      display: block;
+      width: 64px;
+      height: 64px;
+      max-width: 100%;
+      object-fit: contain;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .tech:hover .tech__icon img {
+      transform: translateY(-3px) scale(1.06);
+      filter: drop-shadow(0 0 9px rgba(0, 229, 255, 0.22));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tech__icon img {
+        transition: none;
+      }
+    }
+
+    /* Cards de perfil sem emojis: visual mais limpo e profissional. */
+    .trait__icon {
+      display: none !important;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      z-index: 9999;
+      padding: 0.75rem 1rem;
+      background: #00d9f5;
+      color: #05070a;
+      font-weight: 700;
+      border-radius: 0.5rem;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+      left: 1rem;
+    }
+  </style>
+
+  <!-- Dados estruturados básicos sobre o autor do portfólio -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Andrey",
+      "jobTitle": "Desenvolvedor Web Full-Stack",
+      "description": "Desenvolvedor web com foco em JavaScript, Node.js, HTML, CSS e SQL.",
+      "knowsAbout": [
+        "Desenvolvimento web",
+        "JavaScript",
+        "Node.js",
+        "HTML5",
+        "CSS3",
+        "SQL",
+        "MySQL",
+        "Git",
+        "GitHub",
+        "Python"
+      ],
+      "sameAs": [
+        "https://github.com/andreymirandaalves2010-a11y",
+        "https://www.linkedin.com/in/andrey-miranda-73a917402/"
+      ]
+    }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Elementos decorativos do fundo -->
+  <div class="bg" aria-hidden="true">
+    <span class="bg__grid"></span>
+    <span class="bg__orb bg__orb--1"></span>
+    <span class="bg__orb bg__orb--2"></span>
+    <span class="bg__orb bg__orb--3"></span>
+    <span class="bg__dot bg__dot--1"></span>
+    <span class="bg__dot bg__dot--2"></span>
+    <span class="bg__dot bg__dot--3"></span>
+    <span class="bg__dot bg__dot--4"></span>
+    <span class="bg__dot bg__dot--5"></span>
+  </div>
+
+  <header class="header">
+    <input
+      type="checkbox"
+      id="menu-toggle"
+      class="menu-toggle"
+      aria-label="Abrir ou fechar menu"
+    >
+
+    <nav class="navbar" aria-label="Navegação principal">
+      <a href="#inicio" class="logo" aria-label="Andrey.dev — página inicial">
+        ANDREY<span>.DEV</span>
+      </a>
+
+      <label for="menu-toggle" class="menu-button" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <ul class="nav-links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre mim</a></li>
+        <li><a href="#tecnologias">Tecnologias</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- Apresentação principal -->
+    <section id="inicio" class="hero" aria-labelledby="titulo-principal">
+      <div class="container hero__inner">
+        <p class="eyebrow reveal">OLÁ, EU SOU ANDREY</p>
+
+        <h1 id="titulo-principal" class="hero__title reveal">
+          Desenvolvedor <span class="text-gradient">Full-Stack</span>
+        </h1>
+
+        <p class="hero__subtitle reveal">
+          Transformando ideias em experiências digitais modernas, funcionais e de alto desempenho.
+        </p>
+
+        <p class="hero__text reveal">
+          Desenvolvo sites e aplicações web, do layout responsivo à lógica no servidor e ao banco
+          de dados. Trabalho com foco em código organizado, desempenho e boa experiência para quem usa.
+        </p>
+
+        <ul class="chips reveal" aria-label="Principais tecnologias">
+          <li>JavaScript</li>
+          <li>Node.js</li>
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>SQL</li>
+          <li>Git e GitHub</li>
+        </ul>
+
+        <div class="hero__actions reveal">
+          <a href="#projetos" class="btn btn--primary">Conheça meus projetos</a>
+          <a href="#contato" class="btn btn--ghost">Entre em contato</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre o desenvolvedor -->
+    <section id="sobre" class="section" aria-labelledby="titulo-sobre">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">// 01 — SOBRE</p>
+          <h2 id="titulo-sobre" class="section__title">
+            Sobre <span class="text-gradient">mim</span>
+          </h2>
+        </header>
+
+        <div class="about">
+          <div class="glass about__text reveal">
+            <p>
+              Sou desenvolvedor web com foco em desenvolvimento Full-Stack. Trabalho na construção
+              de aplicações e sites modernos, utilizando tecnologias como JavaScript, Node.js e SQL.
+            </p>
+            <p>
+              Gosto de transformar ideias em projetos reais, resolver problemas e aprender
+              constantemente novas tecnologias. Busco desenvolver soluções que unam design,
+              desempenho e funcionalidade.
+            </p>
+          </div>
+
+          <ul class="traits" aria-label="Habilidades e características">
+            <li class="glass trait reveal">
+              <h3>Aprendizado contínuo</h3>
+            </li>
+            <li class="glass trait reveal">
+              <h3>Facilidade para trabalhar em equipe</h3>
+            </li>
+            <li class="glass trait reveal">
+              <h3>Criatividade</h3>
+            </li>
+            <li class="glass trait reveal">
+              <h3>Desenvolvimento de soluções</h3>
+            </li>
+            <li class="glass trait reveal">
+              <h3>Organização e dedicação</h3>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tecnologias utilizadas -->
+    <section id="tecnologias" class="section" aria-labelledby="titulo-tecnologias">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">// 02 — STACK</p>
+          <h2 id="titulo-tecnologias" class="section__title">
+            Tecno<span class="text-gradient">logias</span>
+          </h2>
+        </header>
+
+        <ul class="tech-grid" aria-label="Tecnologias e ferramentas">
+          <li class="glass tech reveal">
+            <span class="tech__icon" aria-hidden="true">
+              <img src="https://skillicons.dev/icons?i=html&theme=dark" alt="" width="64" height="64" loading="lazy" decoding="async">
+            </span>
+            <h3>HTML5</h3>
+          </li>
+
+          <li class="glass tech reveal">
+            <span class="tech__icon" aria-hidden="true">
+              <img src="https://skillicons.dev/icons?i=css&theme=dark" alt="" width="64" height="64" loading="lazy" decoding="async">
+            </span>
+            <h3>CSS3</h3>
+          </li>
+
+          <li class="glass tech reveal">
+            <span class="tech__icon" aria-hidden="true">
+              <img src="https://skillicons.dev/icons?i=js&theme=dark" alt="" width="64" height="64" loading="lazy" decoding="async">
+            </span>
+            <h3>JavaScript</h3>
+          </li>
+
+          <li class="glass tech reveal">
+            <span class="tech__icon" aria-hidden="true">
+              <img src="https://skillicons.dev/icons?i=nodejs&theme=dark" alt="" width="64" height="64" loading="lazy" decoding="async">
+            </span>
+            <h3>Node.js</h3>
+          </li>
+
+          <li class="glass tech reveal">
+            <span class="tech__icon" aria-hidden="true">
+              <img src="https://skillicons.dev/icons?i=mysql&theme=dark" alt="" width="64" height="64" loading="lazy" decoding="async">
+            </span>
+            <h3>SQL / MySQL</h3>
+          </li>
+
+          <li class="glass tech reveal">
+            <span class="tech__icon" aria-hidden="true">
+              <img src="https://skillicons.dev/icons?i=git&theme=dark" alt="" width="64" height="64" loading="lazy" decoding="async">
+            </span>
+            <h3>Git</h3>
+          </li>
+
+          <li class="glass tech reveal">
+            <span class="tech__icon" aria-hidden="true">
+              <img src="https://skillicons.dev/icons?i=github&theme=dark" alt="" width="64" height="64" loading="lazy" decoding="async">
+            </span>
+            <h3>GitHub</h3>
+          </li>
+
+          <li class="glass tech reveal">
+            <span class="tech__icon" aria-hidden="true">
+              <img src="https://skillicons.dev/icons?i=py&theme=dark" alt="" width="64" height="64" loading="lazy" decoding="async">
+            </span>
+            <h3>Python</h3>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Portfólio de projetos -->
+    <section id="projetos" class="section" aria-labelledby="titulo-projetos">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">// 03 — PORTFÓLIO</p>
+          <h2 id="titulo-projetos" class="section__title">
+            Meus <span class="text-gradient">projetos</span>
+          </h2>
+          <p class="section__lead">
+            Conheça alguns sites que desenvolvi. Selecione uma prévia ou use o botão para abrir
+            o projeto original em uma nova aba.
+          </p>
+        </header>
+
+        <div class="projects">
+          <!-- Projeto 01: imagem estática para evitar bloqueio de iframe -->
+          <article class="project reveal" aria-labelledby="projeto-01-titulo">
+            <a
+              class="project__preview"
+              href="https://pudim-de-moc.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir o site Pudim de Moc em uma nova aba"
+            >
+              <img
+                src="../img/site1.png"
+                alt="Captura de tela da página inicial do site Pudim de Moc"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="project__badge" aria-hidden="true">01</span>
+            </a>
+            <div class="project__body">
+              <h3 id="projeto-01-titulo">Projeto 01 — Pudim de Moc</h3>
+              <p>
+                Site de apresentação do projeto, com acesso direto à página publicada.
+                A imagem acima funciona como prévia visual do site.
+              </p>
+              <a
+                class="btn btn--primary btn--sm"
+                href="https://pudim-de-moc.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar o site Pudim de Moc"
+              >Visitar projeto</a>
+            </div>
+          </article>
+
+          <!-- Projeto 02 -->
+          <article class="project reveal" aria-labelledby="projeto-02-titulo">
+            <a
+              class="project__preview"
+              href="https://wct-site-base.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir o site WCT em uma nova aba"
+            >
+              <iframe
+                src="https://wct-site-base.vercel.app/"
+                title="Prévia do site WCT"
+                loading="lazy"
+                tabindex="-1"
+                sandbox="allow-scripts allow-same-origin"
+              ></iframe>
+              <span class="project__badge" aria-hidden="true">02</span>
+            </a>
+            <div class="project__body">
+              <h3 id="projeto-02-titulo">Projeto 02 — WCT</h3>
+              <p>
+                Site de apresentação para academia, com informações sobre a proposta de treinamento
+                e caminhos para conhecer os serviços.
+              </p>
+              <a
+                class="btn btn--primary btn--sm"
+                href="https://wct-site-base.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar o site WCT"
+              >Visitar projeto</a>
+            </div>
+          </article>
+
+          <!-- Projeto 03 -->
+          <article class="project reveal" aria-labelledby="projeto-03-titulo">
+            <a
+              class="project__preview"
+              href="https://fast-escovas-moc.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir o site Fast Escova em uma nova aba"
+            >
+              <iframe
+                src="https://fast-escovas-moc.vercel.app/"
+                title="Prévia do site Fast Escova"
+                loading="lazy"
+                tabindex="-1"
+                sandbox="allow-scripts allow-same-origin"
+              ></iframe>
+              <span class="project__badge" aria-hidden="true">03</span>
+            </a>
+            <div class="project__body">
+              <h3 id="projeto-03-titulo">Projeto 03 — Fast Escova</h3>
+              <p>
+                Site de apresentação para serviço de beleza, desenvolvido para destacar os serviços
+                e facilitar o acesso às informações da unidade.
+              </p>
+              <a
+                class="btn btn--primary btn--sm"
+                href="https://fast-escovas-moc.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar o site Fast Escova"
+              >Visitar projeto</a>
+            </div>
+          </article>
+
+          <!-- Projeto 04 -->
+          <article class="project reveal" aria-labelledby="projeto-04-titulo">
+            <a
+              class="project__preview"
+              href="https://carros-woad-sigma.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir o projeto automotivo em uma nova aba"
+            >
+              <iframe
+                src="https://carros-woad-sigma.vercel.app/"
+                title="Prévia do projeto automotivo"
+                loading="lazy"
+                tabindex="-1"
+                sandbox="allow-scripts allow-same-origin"
+              ></iframe>
+              <span class="project__badge" aria-hidden="true">04</span>
+            </a>
+            <div class="project__body">
+              <h3 id="projeto-04-titulo">Projeto 04 — Site automotivo</h3>
+              <p>
+                Projeto web de apresentação do universo automotivo, com foco na experiência visual
+                e na navegação pelo conteúdo.
+              </p>
+              <a
+                class="btn btn--primary btn--sm"
+                href="https://carros-woad-sigma.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar o projeto automotivo"
+              >Visitar projeto</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formas de contato -->
+    <section id="contato" class="section" aria-labelledby="titulo-contato">
+      <div class="container">
+        <div class="glass contact reveal">
+          <p class="eyebrow">// 04 — CONTATO</p>
+          <h2 id="titulo-contato" class="section__title">
+            Vamos construir algo <span class="text-gradient">incrível?</span>
+          </h2>
+          <p class="contact__text">
+            Tem um projeto em mente ou deseja conhecer meu trabalho? Entre em contato!
+          </p>
+
+          <ul class="contact__links" aria-label="Links de contato e redes profissionais">
+            <li>
+              <a
+                class="btn btn--ghost"
+                href="https://github.com/andreymirandaalves2010-a11y"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Acessar meu perfil no GitHub"
+              >GitHub</a>
+            </li>
+            <li>
+              <a
+                class="btn btn--ghost"
+                href="https://www.linkedin.com/in/andrey-miranda-73a917402/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Acessar meu perfil no LinkedIn"
+              >LinkedIn</a>
+            </li>
+            <li>
+              <a
+                class="btn btn--primary"
+                href="https://wa.me/5538999873961"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Entrar em contato pelo WhatsApp"
+              >WhatsApp</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Andrey.dev. Todos os direitos reservados.</p>
+      <p class="footer__note">Desenvolvido com HTML, CSS e dedicação.</p>
+    </div>
+  </footer>
+</body>
+</html>
