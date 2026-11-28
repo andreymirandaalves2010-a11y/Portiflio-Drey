@@ -1,0 +1,35 @@
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+
+# Back-end
+Back-end/node_modules/
+Back-end/.env
+Back-end/.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Builds
+.next/
+dist/
+build/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Arquivos temporários
+*.tmp
+*.temp
