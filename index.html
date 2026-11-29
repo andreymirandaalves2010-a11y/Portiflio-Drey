@@ -41,7 +41,54 @@
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap"
   >
-  <link rel="stylesheet" href="./Front-end/main.css">
+  <link rel="stylesheet" href="/main.css">
+  <style>
+    /* Ações independentes para testar cada API */
+    .back-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      width: 100%;
+      margin-top: 1.5rem;
+    }
+
+    .back-actions .back-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      width: 100%;
+      min-width: 0;
+      min-height: 58px;
+      padding: 0.9rem 1rem;
+      text-align: center;
+      font-size: clamp(0.72rem, 1.5vw, 0.88rem);
+    }
+
+    .back-actions .back-button > span:nth-child(2) {
+      line-height: 1.35;
+    }
+
+    .back-actions .back-button--secondary {
+      color: #00E5FF;
+      background: rgba(0, 229, 255, 0.07);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .back-actions .back-button--secondary:hover {
+      background: rgba(0, 229, 255, 0.13);
+      border-color: #00E5FF;
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.2);
+    }
+
+    @media (max-width: 640px) {
+      .back-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
 
   <!-- Faz a imagem do Projeto 01 ocupar a mesma área da prévia antiga -->
   <style>
@@ -354,7 +401,7 @@
               aria-label="Abrir o site Pudim de Moc em uma nova aba"
             >
               <img
-                src="/Front-end/img/site1.png"
+                src="/img/site1.png"
                 alt="Captura de tela da página inicial do site Pudim de Moc"
                 loading="lazy"
                 decoding="async"
@@ -502,13 +549,12 @@
               >LinkedIn</a>
             </li>
             <li>
-              <a
-                class="btn btn--primary"
-                href="https://wa.me/5538999873961"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Entrar em contato pelo WhatsApp"
-              >WhatsApp</a>
+               <a
+                  href="https://wa.me/5538999873961?text=Oi%20tudo%20bem%20%3F%0AVim%20pelo%20seu%20site%20e%20gostaria%20de%20um%20tamb%C3%A9m!"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--primary"
+                  >WhatsApp</a>
             </li>
           </ul>
         </div>
@@ -560,14 +606,27 @@
         </div>
       </div>
 
-      <a href="/testar" 
-         class="back-button"
-         target="_blank"
-         rel="noopener noreferrer">
-        <span>&lt;/&gt;</span>
-        TESTAR MEU BACK-END
-        <span class="back-arrow">↗</span>
-      </a>
+      <div class="back-actions">
+        <a href="/testar"
+           class="back-button"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Testar API de Cadastro">
+          <span aria-hidden="true">&lt;/&gt;</span>
+          <span>TESTAR API DE CADASTRO</span>
+          <span class="back-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a href="/testar-agendamento"
+        class="back-button back-button--secondary"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Testar API de Agendamento">
+      <span aria-hidden="true">◷</span>
+      <span>TESTAR API DE AGENDAMENTO</span>
+      <span class="back-arrow" aria-hidden="true">↗</span>
+</a>
+      </div>
 
       <span class="back-note">
         Ambiente demonstrativo • Node.js + Express
@@ -586,5 +645,4 @@
     </div>
   </footer>
 </body>
-<script src="./Back-end/serve.js"></script>
 </html>

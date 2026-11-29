@@ -28,6 +28,12 @@ router.get("/testar", (req, res) => {
     )
 })
 
+router.get("/testar-agendamento", (req, res) => {
+    res.sendFile(
+        path.join(__dirname, "../../Front-end/testar2.html")
+    );
+});
+
 
 
 router.post("/cadastro", (req, res) => {
