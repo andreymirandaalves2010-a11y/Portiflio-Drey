@@ -12,6 +12,8 @@ node_modules/
 Back-end/node_modules/
 Back-end/.env
 Back-end/.env.local
+Back-end/package-lock.json
+Back-end/package.json
 
 # Logs
 *.log
