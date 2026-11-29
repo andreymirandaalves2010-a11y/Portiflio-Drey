@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style2.css" />
+    <title>API TESTE</title>
+  </head>
+  <body>
+    <header>
+      <h1>TESTAR</h1>
+      <h2>API Agendamentos</h2>
+    </header>
+    <main>
+      <form action="/agendamento" method="POST">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required />
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="procedimento">Procedimento:</label>
+
+        <select id="procedimento" name="procedimento" required>
+          <option value="" disabled selected>Selecione um procedimento</option>
+
+          <option value="Corte de cabelo">Corte de cabelo</option>
+          <option value="Barba">Barba</option>
+          <option value="Corte e barba">Corte e barba</option>
+          <option value="Manicure">Manicure</option>
+          <option value="Pedicure">Pedicure</option>
+          <option value="Unhas em gel">Unhas em gel</option>
+          <option value="Design de sobrancelhas">Design de sobrancelhas</option>
+          <option value="Depilação">Depilação</option>
+          <option value="Massagem">Massagem</option>
+          <option value="Limpeza de pele">Limpeza de pele</option>
+          <option value="Outro">Outro</option>
+        </select>
+
+        <label for="hora">Horário:</label>
+        <input type="time" id="hora" name="hora" required />
+
+        <button type="submit">Agendar Horário</button>
+      </form>
+    </main>
+  </body>
+</html>

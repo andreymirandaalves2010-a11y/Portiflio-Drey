@@ -1,0 +1,376 @@
+:root {
+  --bg: #05070A;
+  --bg-2: #0B1017;
+  --accent: #00E5FF;
+  --accent-2: #00B8D4;
+  --text: #FFFFFF;
+  --text-2: #9299A5;
+
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(0, 229, 255, 0.18);
+  --glow: 0 0 24px rgba(0, 229, 255, 0.25);
+  --glow-strong: 0 0 36px rgba(0, 229, 255, 0.45);
+
+  --radius: 20px;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-head: "Space Grotesk", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+}
+
+/* RESET */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+  color-scheme: dark;
+
+  background:
+    radial-gradient(circle at 50% 0%, #0B1821, transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(0, 184, 212, 0.09), transparent 35%),
+    var(--bg);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* FUNDO TECNOLÓGICO */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+
+  background-size: 55px 55px;
+  mask-image: radial-gradient(ellipse at center, #000 15%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 15%, transparent 80%);
+}
+
+/* HEADER */
+header {
+  width: min(100%, 560px);
+  margin-bottom: 2rem;
+  text-align: center;
+  animation: slide-up 0.7s ease both;
+}
+
+header h1 {
+  margin-bottom: 0.4rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+}
+
+header h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+header h2::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 3px;
+  margin: 1rem auto 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: var(--glow);
+}
+
+/* CARD DO FORMULÁRIO */
+main {
+  position: relative;
+  width: min(100%, 560px);
+  padding: clamp(1.5rem, 5vw, 2.8rem);
+
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 35px rgba(0, 229, 255, 0.06);
+
+  animation: slide-up 0.8s ease 0.1s both;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+main:hover {
+  border-color: rgba(0, 229, 255, 0.35);
+  box-shadow: var(--glow), 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* DETALHE SUPERIOR */
+main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.8;
+}
+
+/* FORMULÁRIO */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+label {
+  margin-top: 0.65rem;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* CAMPOS DE TEXTO E SELEÇÃO */
+input,
+select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+
+  color: var(--text);
+  background-color: rgba(0, 0, 0, 0.25);
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  outline: none;
+
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+input::placeholder {
+  color: #606A78;
+}
+
+input:hover,
+select:hover {
+  border-color: rgba(0, 229, 255, 0.35);
+}
+
+input:focus,
+select:focus {
+  background-color: rgba(0, 229, 255, 0.035);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.08), var(--glow);
+}
+
+/* SELECT DE PROCEDIMENTOS */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 3rem;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2300E5FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 18px;
+}
+
+select:invalid {
+  color: #9299A5;
+}
+
+select option {
+  color: var(--text);
+  background: var(--bg-2);
+}
+
+/* CAMPO DE HORÁRIO */
+input[type="time"] {
+  min-height: 60px;
+  padding: 0.85rem 1rem;
+  color: var(--text);
+  color-scheme: dark;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+/* Destaque dos números no Chrome e Edge */
+input[type="time"]::-webkit-datetime-edit {
+  padding: 0.25rem 0;
+  color: var(--text);
+}
+
+input[type="time"]::-webkit-datetime-edit-hour-field,
+input[type="time"]::-webkit-datetime-edit-minute-field {
+  padding: 0.3rem 0.45rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+input[type="time"]::-webkit-datetime-edit-hour-field:focus,
+input[type="time"]::-webkit-datetime-edit-minute-field:focus {
+  color: #021014;
+  background: var(--accent);
+  outline: none;
+}
+
+/* Ícone do relógio */
+input[type="time"]::-webkit-calendar-picker-indicator {
+  width: 22px;
+  height: 22px;
+  padding: 0.45rem;
+  margin-left: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  opacity: 0.95;
+  filter: invert(73%) sepia(89%) saturate(1550%) hue-rotate(145deg) brightness(103%) contrast(105%);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  background-color: rgba(0, 229, 255, 0.12);
+  transform: scale(1.08);
+}
+
+input[type="time"]:focus {
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1), var(--glow-strong);
+}
+
+/* AUTOFILL DO NAVEGADOR */
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* BOTÃO */
+button {
+  position: relative;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 1.3rem;
+  padding: 0.9rem 1.5rem;
+
+  color: #021014;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+
+  cursor: pointer;
+  box-shadow: var(--glow);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glow-strong);
+  filter: brightness(1.08);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* ANIMAÇÕES */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 520px) {
+  body {
+    padding: 2rem 1rem;
+  }
+
+  header {
+    margin-bottom: 1.5rem;
+  }
+
+  main {
+    padding: 1.5rem;
+  }
+
+  input,
+  select {
+    min-height: 50px;
+  }
+
+  input[type="time"] {
+    min-height: 56px;
+    font-size: 1rem;
+  }
+}
+
+/* MOVIMENTO REDUZIDO */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
