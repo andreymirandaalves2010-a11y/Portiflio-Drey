@@ -176,7 +176,7 @@ router.post('/agendamento', (req, res)=>{
     const nome = req.body.nome
     const email = req.body.email
     const procedimento = req.body.procedimento
-    const hora = req.hora
+    const hora = req.body.hora
 
     if (!nome || !email || !procedimento || !hora) {
         return res.status(400).send(`
