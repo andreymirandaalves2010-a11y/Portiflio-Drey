@@ -39,7 +39,7 @@
     Antes da primeira pintura:
     - marca que há JS e decide se a abertura roda (uma vez por sessão, nunca com movimento reduzido);
     - escolhe o tema: claro das 5h às 17h59, escuro das 18h às 4h59.
-      Uma escolha feita no botão vale até a próxima troca automática.
+      Uma escolha feita no botão vale só nesta aba e até a próxima troca automática.
   -->
   <script>
     (function (r) {
@@ -55,9 +55,9 @@
       var h = new Date().getHours();
       var tema = h >= 5 && h < 18 ? 'light' : 'dark';
       try {
-        var salvo = JSON.parse(localStorage.getItem('tema'));
+        var salvo = JSON.parse(sessionStorage.getItem('tema'));
         if (salvo && salvo.ate > Date.now() && (salvo.tema === 'light' || salvo.tema === 'dark')) tema = salvo.tema;
-        else localStorage.removeItem('tema');
+        else sessionStorage.removeItem('tema');
       } catch (e) {}
       r.dataset.theme = tema;
       var meta = document.querySelector('meta[name="theme-color"]');
@@ -76,7 +76,7 @@
     fetchpriority="high"
   >
 
-  <link rel="stylesheet" href="/main.css">
+  <link rel="stylesheet" href="/main.css?v=3">
 
   <!-- Fontes sem bloquear a renderização: o texto aparece na fonte do sistema e troca depois -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,7 +91,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
   </noscript>
 
-  <script src="/js/site.js" defer></script>
+  <script src="/js/site.js?v=3" defer></script>
 
   <!-- Dados estruturados básicos sobre o autor do portfólio -->
   <script type="application/ld+json">
@@ -163,9 +163,9 @@
       </ul>
 
       <!-- Dia/noite: troca o tema até a próxima mudança automática (5h e 18h) -->
-      <button class="theme-toggle" type="button" aria-label="Alternar entre modo claro e escuro" title="Modo dia / noite">
-        <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Modo noite" title="Modo dia / noite">
         <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       </button>
 
       <label for="menu-toggle" class="menu-button" aria-hidden="true">

@@ -12,7 +12,8 @@
 
   /* ---------- 0. Tema dia / noite ----------
      Claro das 5h às 17h59, escuro das 18h às 4h59.
-     O botão troca o tema até a próxima mudança automática. */
+     O botão troca o tema nesta aba até a próxima mudança automática;
+     ao abrir o site de novo, vale sempre o horário. */
   var DIA = 5;
   var NOITE = 18;
   var themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -37,9 +38,9 @@
 
   function temaSalvo() {
     try {
-      var salvo = JSON.parse(localStorage.getItem('tema'));
+      var salvo = JSON.parse(sessionStorage.getItem('tema'));
       if (salvo && salvo.ate > Date.now() && (salvo.tema === 'light' || salvo.tema === 'dark')) return salvo.tema;
-      localStorage.removeItem('tema');
+      sessionStorage.removeItem('tema');
     } catch (e) {}
     return null;
   }
@@ -52,9 +53,9 @@
     root.dataset.theme = tema;
     if (themeMeta) themeMeta.content = tema === 'light' ? '#F3F6F9' : '#05070A';
     if (themeButton) {
-      var rotulo = tema === 'light' ? 'Ativar modo noite' : 'Ativar modo dia';
-      themeButton.setAttribute('aria-label', rotulo);
-      themeButton.title = rotulo;
+      // interruptor: ligado = modo noite
+      themeButton.setAttribute('aria-checked', tema === 'dark' ? 'true' : 'false');
+      themeButton.title = tema === 'light' ? 'Modo dia (automático das 5h às 18h) — tocar para noite' : 'Modo noite (automático das 18h às 5h) — tocar para dia';
     }
   }
 
@@ -104,7 +105,7 @@
     themeButton.addEventListener('click', function (e) {
       var novo = temaAtual() === 'light' ? 'dark' : 'light';
       try {
-        localStorage.setItem('tema', JSON.stringify({ tema: novo, ate: proximaVirada(Date.now()) }));
+        sessionStorage.setItem('tema', JSON.stringify({ tema: novo, ate: proximaVirada(Date.now()) }));
       } catch (err) {}
       var box = themeButton.getBoundingClientRect();
       // teclado (sem coordenadas): o círculo nasce no centro do botão
@@ -115,12 +116,9 @@
     });
   }
 
-  // aba que volta do segundo plano (o celular pode ter pausado o timer) ou outra aba que trocou o tema
+  // aba que volta do segundo plano (o celular pode ter pausado o timer)
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) sincronizarTema(true);
-  });
-  window.addEventListener('storage', function (e) {
-    if (e.key === 'tema') sincronizarTema(true);
   });
 
   /* ---------- 1. Laço de scroll (um rAF por quadro, no máximo) ---------- */
