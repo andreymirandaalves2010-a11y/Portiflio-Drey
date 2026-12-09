@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#05070A">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
 
   <!-- SEO principal -->
   <title>Andrey | Desenvolvedor Web Full-Stack — JavaScript e Node.js</title>
@@ -36,8 +36,10 @@
   >
 
   <!--
-    Antes da primeira pintura: marca que há JS e decide se a abertura roda.
-    A abertura aparece uma vez por sessão e nunca com movimento reduzido.
+    Antes da primeira pintura:
+    - marca que há JS e decide se a abertura roda (uma vez por sessão, nunca com movimento reduzido);
+    - escolhe o tema: claro das 5h às 17h59, escuro das 18h às 4h59.
+      Uma escolha feita no botão vale até a próxima troca automática.
   -->
   <script>
     (function (r) {
@@ -49,6 +51,17 @@
           sessionStorage.setItem('intro-vista', '1');
         }
       } catch (e) { r.classList.add('sem-intro'); }
+
+      var h = new Date().getHours();
+      var tema = h >= 5 && h < 18 ? 'light' : 'dark';
+      try {
+        var salvo = JSON.parse(localStorage.getItem('tema'));
+        if (salvo && salvo.ate > Date.now() && (salvo.tema === 'light' || salvo.tema === 'dark')) tema = salvo.tema;
+        else localStorage.removeItem('tema');
+      } catch (e) {}
+      r.dataset.theme = tema;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = tema === 'light' ? '#F3F6F9' : '#05070A';
     })(document.documentElement);
   </script>
 
@@ -111,12 +124,15 @@
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- Abertura: some sozinha pelo CSS, mesmo se o JS não carregar -->
+  <!-- Abertura: duas camadas que sobem; some sozinha pelo CSS, mesmo se o JS não carregar -->
   <div class="intro" aria-hidden="true">
-    <div class="intro__inner">
-      <p class="intro__logo">ANDREY<span>.DEV</span></p>
-      <p class="intro__line"><span class="intro__prompt">&gt;</span> iniciando portfólio <span class="intro__count"></span></p>
-      <span class="intro__bar"></span>
+    <div class="intro__curtain"></div>
+    <div class="intro__panel">
+      <div class="intro__inner">
+        <p class="intro__logo"><span style="--i:0">A</span><span style="--i:1">N</span><span style="--i:2">D</span><span style="--i:3">R</span><span style="--i:4">E</span><span style="--i:5">Y</span><span class="intro__dev" style="--i:6">.DEV</span></p>
+        <p class="intro__line"><span class="intro__prompt">&gt;</span> iniciando portfólio <span class="intro__count"></span></p>
+        <span class="intro__bar"></span>
+      </div>
     </div>
   </div>
 
@@ -138,12 +154,6 @@
         ANDREY<span>.DEV</span>
       </a>
 
-      <label for="menu-toggle" class="menu-button" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </label>
-
       <ul class="nav-links">
         <li><a href="#inicio">Início</a></li>
         <li><a href="#sobre">Sobre mim</a></li>
@@ -151,15 +161,28 @@
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
+
+      <!-- Dia/noite: troca o tema até a próxima mudança automática (5h e 18h) -->
+      <button class="theme-toggle" type="button" aria-label="Alternar entre modo claro e escuro" title="Modo dia / noite">
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+
+      <label for="menu-toggle" class="menu-button" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
     </nav>
   </header>
 
   <main id="conteudo">
     <!-- 1. Primeira tela: fica presa enquanto a segunda parte sobe por cima -->
     <section id="inicio" class="hero" aria-labelledby="titulo-principal">
+      <div class="hero__shade" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__copy">
-          <p class="eyebrow hero__in" style="--d: 0">// OLÁ, EU SOU ANDREY</p>
+          <p class="eyebrow hero__type">// OLÁ, EU SOU ANDREY</p>
 
           <h1 id="titulo-principal" class="hero__title">
             <span class="mask"><span class="hero__in" style="--d: 1">Desenvolvedor</span></span>
@@ -178,7 +201,7 @@
 
         <div class="hero__visual">
           <div class="hero__avatar" data-parallax>
-            <span class="hero__ring" aria-hidden="true"></span>
+            <span class="hero__ring" aria-hidden="true"><span class="hero__orbit"></span></span>
             <img
               class="hero__img"
               src="/img/andrey-1-960.webp"
@@ -206,16 +229,18 @@
     <!-- 2. Segunda parte: cobre a primeira tela ao rolar -->
     <div class="cover">
       <div class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-          <span>JavaScript ✦ Node.js ✦ HTML5 ✦ CSS3 ✦ SQL ✦ Git ✦ Python ✦ </span>
-          <span>JavaScript ✦ Node.js ✦ HTML5 ✦ CSS3 ✦ SQL ✦ Git ✦ Python ✦ </span>
+        <div class="marquee__skew">
+          <div class="marquee__track">
+            <span>JavaScript ✦ Node.js ✦ HTML5 ✦ CSS3 ✦ SQL ✦ Git ✦ Python ✦ </span>
+            <span>JavaScript ✦ Node.js ✦ HTML5 ✦ CSS3 ✦ SQL ✦ Git ✦ Python ✦ </span>
+          </div>
         </div>
       </div>
 
       <!-- Sobre: o avatar fica preso e muda de pose a cada etapa -->
       <section id="sobre" class="section story" aria-labelledby="titulo-sobre">
         <div class="container">
-          <header class="section__head" data-reveal>
+          <header class="section__head" data-reveal="head">
             <p class="eyebrow">// 01 — SOBRE</p>
             <h2 id="titulo-sobre" class="section__title">
               Sobre <span class="text-gradient">mim</span>
@@ -278,9 +303,9 @@
       </section>
 
       <!-- Tecnologias utilizadas -->
-      <section id="tecnologias" class="section section--lazy" aria-labelledby="titulo-tecnologias">
+      <section id="tecnologias" class="section" aria-labelledby="titulo-tecnologias">
         <div class="container">
-          <header class="section__head" data-reveal>
+          <header class="section__head" data-reveal="head">
             <p class="eyebrow">// 02 — STACK</p>
             <h2 id="titulo-tecnologias" class="section__title">
               Tecno<span class="text-gradient">logias</span>
@@ -332,7 +357,7 @@
       -->
       <section id="projetos" class="section" aria-labelledby="titulo-projetos">
         <div class="container">
-          <header class="section__head" data-reveal>
+          <header class="section__head" data-reveal="head">
             <p class="eyebrow">// 03 — PORTFÓLIO</p>
             <h2 id="titulo-projetos" class="section__title">
               Meus <span class="text-gradient">projetos</span>
@@ -448,7 +473,7 @@
       </section>
 
       <!-- Back-end interativo -->
-      <section id="testar-back" class="section section--lazy" aria-labelledby="titulo-back">
+      <section id="testar-back" class="section" aria-labelledby="titulo-back">
         <div class="container">
           <div class="back-card card" data-reveal>
             <div class="back-icon" aria-hidden="true">&lt;/&gt;</div>
