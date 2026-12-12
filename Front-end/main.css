@@ -436,31 +436,49 @@ iframe { border: 0; }
 .nav-links a:hover::after,
 .nav-links a.is-active::after { transform: scaleX(1); }
 
-/* Botão sol/lua (sem JS ele não faria nada, então nem aparece) */
+/* Botão dia/noite: um interruptor com sol e lua; a bolinha desliza para o tema ativo.
+   Sem JS ele não faria nada, então nem aparece. */
 :root:not(.js) .theme-toggle { display: none; }
 .theme-toggle {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex: none;
-  color: var(--accent-ink);
+  width: 64px;
+  height: 34px;
+  padding: 0 7px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(var(--accent-rgb), .06);
+  background: rgba(var(--accent-rgb), .08);
+  color: var(--text-2);
   transition: background-color var(--fast) ease, border-color var(--fast) ease;
 }
-.theme-toggle:hover { background: rgba(var(--accent-rgb), .14); border-color: var(--accent-ink); }
+.theme-toggle:hover { border-color: var(--accent-ink); }
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 2px 10px rgba(var(--accent-rgb), .45);
+  transform: translateX(30px);
+  transition: transform .5s var(--ease-out), background-color .3s ease;
+}
+[data-theme="light"] .theme-toggle::before { transform: none; background: #FFB627; box-shadow: 0 2px 10px rgba(255, 170, 30, .45); }
 .theme-toggle svg {
-  grid-area: 1 / 1;
-  transition: transform .6s var(--ease-out), opacity .3s ease;
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  transition: color .3s ease, transform .5s var(--ease-out);
 }
-:root:not([data-theme="light"]) .theme-toggle__sun,
-[data-theme="light"] .theme-toggle__moon {
-  opacity: 0;
-  transform: rotate(-90deg) scale(.4);
-}
+/* o ícone do tema ativo fica sobre a bolinha */
+:root:not([data-theme="light"]) .theme-toggle__moon,
+[data-theme="light"] .theme-toggle__sun { color: #021014; transform: rotate(-20deg); }
 
 /* Menu mobile (checkbox, funciona sem JS) */
 .menu-toggle {
@@ -1332,7 +1350,8 @@ html:not(.js) .project__live { display: none; }
     padding-bottom: 1.2rem;
   }
   .hero__visual { order: -1; height: auto; }
-  .hero__avatar { height: clamp(190px, 36svh, 360px); }
+  /* svh não muda quando a barra do Safari aparece/some: nada pula ao rolar */
+  .hero__avatar { height: clamp(150px, 31svh, 360px); }
   .hero__ring {
     width: min(64vw, 320px);
     margin: calc(min(64vw, 320px) / -2) 0 0 calc(min(64vw, 320px) / -2);
@@ -1408,10 +1427,15 @@ html:not(.js) .project__live { display: none; }
   .menu-toggle:checked ~ .navbar .menu-button span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 }
 
-/* Celulares mais baixos (ex.: iPhone SE): avatar menor para tudo caber na tela */
-@media (max-width: 860px) and (max-height: 720px) {
-  .hero__avatar { height: clamp(170px, 29svh, 300px); }
-  .hero__copy { gap: .7rem; }
+
+/* Celulares estreitos (iPhone SE/mini): tudo menor para a primeira tela caber.
+   Pela largura, que não muda ao rolar. */
+@media (max-width: 380px) {
+  .hero__avatar { height: clamp(130px, 25svh, 300px); }
+  .hero__inner { gap: .4rem; padding-bottom: .8rem; }
+  .hero__copy { gap: .65rem; }
+  .hero__title { font-size: 2.15rem; }
+  .hero__subtitle { font-size: .93rem; }
 }
 
 @media (max-width: 650px) {
@@ -1436,8 +1460,9 @@ html:not(.js) .project__live { display: none; }
   .project:hover, .tech:hover { translate: none; }
 }
 
-/* Telas baixas: a primeira tela não fica presa (não caberia inteira) */
-@media (max-height: 560px) and (orientation: landscape), (max-width: 860px) and (max-height: 620px) {
+/* Celular deitado: a primeira tela não fica presa (não caberia inteira).
+   Só orientação + altura bem baixa: a barra do navegador nunca faz essa regra ligar e desligar. */
+@media (orientation: landscape) and (max-height: 500px) {
   .hero { position: relative; height: auto; min-height: 100svh; }
 }
 
