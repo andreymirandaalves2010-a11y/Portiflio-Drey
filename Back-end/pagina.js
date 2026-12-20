@@ -12,8 +12,7 @@ import { fileURLToPath } from "node:url";
 */
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const RAIZ = path.join(__dirname, "..");
-const FRONT = path.join(RAIZ, "Front-end");
+const FRONT = path.join(__dirname, "../Front-end");
 
 function hashDoArquivo(arquivo) {
     return createHash("sha1").update(readFileSync(arquivo)).digest("hex").slice(0, 10);
@@ -38,8 +37,8 @@ function versionarEnderecos(html) {
 }
 
 export function montarPagina() {
-    let html = readFileSync(path.join(RAIZ, "index.html"), "utf8");
-    const css = minificarCSS(readFileSync(path.join(FRONT, "main.css"), "utf8"));
+    let html = readFileSync(path.join(__dirname, "../index.html"), "utf8");
+    const css = minificarCSS(readFileSync(path.join(__dirname, "../Front-end/main.css"), "utf8"));
 
     html = html.replace(/<link rel="stylesheet" href="\/main\.css(?:\?v=[\w-]+)?">/, () => `<style>${css}</style>`);
     if (!html.includes("<style>")) throw new Error("index.html: o <link> do main.css não foi encontrado");
