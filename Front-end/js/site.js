@@ -133,23 +133,28 @@
   var marquee = document.querySelector('.marquee');
   var marqueeSkew = marquee && marquee.querySelector('.marquee__skew');
 
-  var lastY = window.scrollY;
+  var lastY = -1; // lido no primeiro quadro: ler scrollY aqui forçaria um layout
   var lastP = -1;
   var skew = 0;
   var marqueeVisible = false;
   var ticking = false;
-  var docH = 1;
+  var pageH = 1;
   var heroH = 1;
-  var viewW = 0;
   var scrolled = null;
 
   /* No celular a barra do navegador aparece e some durante a rolagem e muda
      innerHeight a todo momento. A primeira tela usa 100svh, que não muda:
-     medir a altura dela deixa a animação estável enquanto a barra mexe. */
+     medir a altura dela deixa a animação estável enquanto a barra mexe.
+     As alturas chegam pelo ResizeObserver, que mede junto com o layout do
+     próprio navegador: ler offsetHeight aqui forçaria um layout extra. */
+  function altura(entry) {
+    var box = entry.borderBoxSize && entry.borderBoxSize[0];
+    return box ? box.blockSize : entry.target.getBoundingClientRect().height;
+  }
+
   function measure() {
-    viewW = window.innerWidth;
     heroH = hero ? Math.max(1, hero.offsetHeight) : window.innerHeight;
-    docH = Math.max(1, root.scrollHeight - window.innerHeight);
+    pageH = Math.max(1, root.scrollHeight);
   }
 
   function updateHero(y) {
@@ -174,8 +179,10 @@
   function update() {
     ticking = false;
     var y = Math.max(0, window.scrollY);
+    if (lastY < 0) lastY = y;
 
     // barra de progresso de leitura
+    var docH = Math.max(1, pageH - window.innerHeight);
     progress.style.transform = 'scaleX(' + Math.min(1, y / docH).toFixed(4) + ')';
 
     // fundo da navbar só depois de sair do topo (só mexe no DOM quando muda)
@@ -206,20 +213,26 @@
     }
   }
 
-  measure();
-  update();
-  window.addEventListener('scroll', requestTick, { passive: true });
-  // a barra do navegador dispara resize sem mudar a largura: só a altura do documento é relida
-  window.addEventListener('resize', function () {
-    if (window.innerWidth !== viewW) {
-      measure();
+  if ('ResizeObserver' in window) {
+    var sizes = new ResizeObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.target === hero) heroH = Math.max(1, altura(entry));
+        else pageH = Math.max(1, altura(entry));
+      });
       lastP = -1;
-    } else {
-      docH = Math.max(1, root.scrollHeight - window.innerHeight);
-    }
-    requestTick();
-  }, { passive: true });
-  window.addEventListener('load', function () { measure(); lastP = -1; requestTick(); });
+      requestTick();
+    });
+    sizes.observe(root);
+    if (hero) sizes.observe(hero);
+  } else {
+    measure();
+    window.addEventListener('load', function () { measure(); lastP = -1; requestTick(); });
+  }
+
+  requestTick();
+  window.addEventListener('scroll', requestTick, { passive: true });
+  // a barra do navegador dispara resize sem mudar a largura: só innerHeight muda, lido no próximo quadro
+  window.addEventListener('resize', requestTick, { passive: true });
 
   if (!('IntersectionObserver' in window)) {
     document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
